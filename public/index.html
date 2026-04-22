@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Hospital Resource & Emergency Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Emergency Operations Grid</p>
+          <h1 id="hospitalName">Smart Hospital Resource & Emergency Management System</h1>
+        </div>
+        <div class="topbar-meta">
+          <div class="status-chip status-live">Live Command Center</div>
+          <div id="storageBadge" class="status-chip status-storage">Memory Mode</div>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="hero-panel">
+          <div class="hero-copy">
+            <p class="hero-kicker">DAA + MongoDB + Real-Time Dashboard</p>
+            <h2>Coordinate triage, beds, doctors, ICU capacity, and dispatch from one advanced console.</h2>
+            <p id="storageDetail" class="hero-text">
+              The system can run fully in-memory for demos or sync its runtime state to MongoDB for persistent datasets.
+            </p>
+            <div class="hero-actions">
+              <button id="simulateBtn" class="primary">Simulate Emergency Wave</button>
+              <button id="resetBtn" class="secondary">Reset Runtime</button>
+              <button id="seedDbBtn" class="ghost">Reseed Dataset</button>
+            </div>
+          </div>
+
+          <div class="hero-subgrid">
+            <div class="mini-panel">
+              <span class="mini-label">Current Role View</span>
+              <select id="roleSelect">
+                <option>Reception/Triage Staff</option>
+                <option>Admin</option>
+                <option>Doctor</option>
+                <option>Dispatcher</option>
+              </select>
+              <p id="roleHighlight" class="mini-copy"></p>
+            </div>
+
+            <div class="mini-panel">
+              <span class="mini-label">Data Backbone</span>
+              <div id="datasetSummary" class="dataset-grid"></div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="intel-panel">
+          <div class="panel-heading">
+            <h3>Command Intelligence</h3>
+            <span class="tag">Live Analytics</span>
+          </div>
+          <div id="insightList" class="insight-list"></div>
+          <div class="filter-row">
+            <label for="severityFilter">Queue Filter</label>
+            <select id="severityFilter">
+              <option value="0">All severity levels</option>
+              <option value="5">Severity 5 only</option>
+              <option value="4">Severity 4 and above</option>
+              <option value="3">Severity 3 and above</option>
+            </select>
+          </div>
+        </aside>
+      </section>
+
+      <main class="dashboard">
+        <section class="metrics-band">
+          <div class="section-heading">
+            <h2>Network Snapshot</h2>
+            <p>Decision-ready KPIs across triage, capacity, staffing, and dispatch.</p>
+          </div>
+          <div id="metricsGrid" class="metrics-grid"></div>
+        </section>
+
+        <section class="analytics-grid">
+          <article class="panel analytic-panel">
+            <div class="panel-heading">
+              <h3>Queue Pressure Trend</h3>
+              <span class="tag">Historical Pulse</span>
+            </div>
+            <div id="queueTrend" class="chart-box"></div>
+          </article>
+
+          <article class="panel analytic-panel">
+            <div class="panel-heading">
+              <h3>Bed Capacity Trend</h3>
+              <span class="tag">Free vs Occupied</span>
+            </div>
+            <div id="capacityTrend" class="chart-box"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Severity Mix</h3>
+              <span class="tag">Triage Distribution</span>
+            </div>
+            <div id="severityMix" class="bar-stack"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Ward Utilization</h3>
+              <span class="tag">Occupancy Grid</span>
+            </div>
+            <div id="wardUtilization" class="utilization-list"></div>
+          </article>
+        </section>
+
+        <section class="ops-grid">
+          <article class="panel span-two">
+            <div class="panel-heading">
+              <h3>Emergency Queue</h3>
+              <span class="tag">Greedy Priority Queue</span>
+            </div>
+            <div id="queueList" class="queue-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Specialty Coverage</h3>
+              <span class="tag">Roster Intelligence</span>
+            </div>
+            <div id="specialtyCoverage" class="coverage-list"></div>
+          </article>
+        </section>
+
+        <section class="workflow-grid">
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <h3>Emergency Intake</h3>
+              <span class="tag">O(log n)</span>
+            </div>
+            <form id="emergencyForm">
+              <input name="patientName" placeholder="Patient name" required />
+              <div class="field-row">
+                <input name="age" type="number" min="1" max="120" placeholder="Age" required />
+                <select name="severityLevel">
+                  <option value="5">Severity 5</option>
+                  <option value="4">Severity 4</option>
+                  <option value="3">Severity 3</option>
+                  <option value="2">Severity 2</option>
+                  <option value="1">Severity 1</option>
+                </select>
+              </div>
+              <select name="requiredSpecialty">
+                <option>Critical Care</option>
+                <option>Emergency Medicine</option>
+                <option>Cardiology</option>
+                <option>General Medicine</option>
+              </select>
+              <input name="requiredEquipment" placeholder="Equipment, comma separated" />
+              <button class="primary" type="submit">Register Emergency</button>
+            </form>
+            <div id="emergencyResult" class="result-box"></div>
+          </article>
+
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <h3>Bed Management</h3>
+              <span class="tag">O(n)</span>
+            </div>
+            <form id="bedForm">
+              <input name="caseId" placeholder="Optional case ID" />
+              <select name="wardType">
+                <option value="">Auto-detect ward</option>
+                <option value="ICU">ICU</option>
+                <option value="ER">ER</option>
+                <option value="General Ward">General Ward</option>
+              </select>
+              <input name="requiredEquipment" placeholder="Required equipment" />
+              <button class="primary" type="submit">Allocate Bed</button>
+            </form>
+            <div id="bedResult" class="result-box"></div>
+          </article>
+
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <h3>Doctor Scheduling</h3>
+              <span class="tag">Greedy + Backtracking</span>
+            </div>
+            <form id="scheduleForm">
+              <label class="checkbox">
+                <input name="emergencyOverride" type="checkbox" />
+                Add emergency override shift
+              </label>
+              <button class="primary" type="submit">Generate Schedule</button>
+            </form>
+            <div id="scheduleResult" class="result-box"></div>
+          </article>
+
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <h3>ICU Allocation</h3>
+              <span class="tag">Dynamic Programming</span>
+            </div>
+            <form id="icuForm">
+              <div class="field-row triple">
+                <input name="ventilators" type="number" min="0" placeholder="Ventilators" />
+                <input name="monitors" type="number" min="0" placeholder="Monitors" />
+                <input name="staffTeams" type="number" min="0" placeholder="Staff teams" />
+              </div>
+              <button class="primary" type="submit">Optimize ICU Resources</button>
+            </form>
+            <div id="icuResult" class="result-box"></div>
+          </article>
+
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <h3>Ambulance Dispatch</h3>
+              <span class="tag">Shortest Path</span>
+            </div>
+            <form id="ambulanceForm">
+              <select name="incidentLocation">
+                <option>City Center</option>
+                <option>North Gate</option>
+                <option>East Junction</option>
+                <option>Riverside</option>
+                <option>West Market</option>
+                <option>Tech Park</option>
+              </select>
+              <select name="destinationHospital">
+                <option>General Hospital</option>
+                <option>Trauma Center</option>
+              </select>
+              <button class="primary" type="submit">Dispatch Ambulance</button>
+            </form>
+            <div id="ambulanceResult" class="result-box"></div>
+          </article>
+        </section>
+
+        <section class="resource-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Bed Board</h3>
+              <span class="tag">Capacity Matrix</span>
+            </div>
+            <div id="bedBoard" class="resource-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Ambulance Fleet</h3>
+              <span class="tag">Routing Readiness</span>
+            </div>
+            <div id="ambulanceBoard" class="resource-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Doctor Roster</h3>
+              <span class="tag">Shift Coverage</span>
+            </div>
+            <div id="scheduleBoard" class="resource-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>ICU Decisions</h3>
+              <span class="tag">Current Selection</span>
+            </div>
+            <div id="icuBoard" class="resource-list"></div>
+          </article>
+        </section>
+
+        <section class="knowledge-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Recommendation Log</h3>
+              <span class="tag">Explainable AI</span>
+            </div>
+            <div id="recommendationLog" class="log-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Event Feed</h3>
+              <span class="tag">Live Stream</span>
+            </div>
+            <div id="eventFeed" class="log-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Algorithm Atlas</h3>
+              <span class="tag">DAA Mapping</span>
+            </div>
+            <div id="algorithmMap" class="atlas-grid"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

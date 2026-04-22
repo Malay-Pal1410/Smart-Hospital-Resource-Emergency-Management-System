@@ -1,0 +1,119 @@
+{
+  "hospitalName": "SRM Smart Hospital Demo Network",
+  "datasetMeta": {
+    "label": "srm-campus-operations-2026",
+    "description": "A campus-demo dataset shaped like a medium-size hospital operations snapshot for emergency optimization demos."
+  },
+  "departments": ["ER", "ICU", "General Ward", "Cardiology"],
+  "patients": [
+    { "patientId": "PAT-001", "name": "Rohan Das", "age": 42 },
+    { "patientId": "PAT-002", "name": "Lakshmi Devi", "age": 61 },
+    { "patientId": "PAT-003", "name": "Arjun Paul", "age": 29 },
+    { "patientId": "PAT-004", "name": "Nisha Varma", "age": 37 },
+    { "patientId": "PAT-005", "name": "Harish Menon", "age": 54 },
+    { "patientId": "PAT-006", "name": "Fathima Noor", "age": 23 }
+  ],
+  "emergencyCases": [
+    {
+      "caseId": "CASE-001",
+      "patientId": "PAT-001",
+      "patientName": "Rohan Das",
+      "severityLevel": 5,
+      "arrivalTime": "2026-04-22T07:52:00.000Z",
+      "requiredSpecialty": "Critical Care",
+      "requiredEquipment": ["Ventilator"],
+      "status": "Queued"
+    },
+    {
+      "caseId": "CASE-002",
+      "patientId": "PAT-002",
+      "patientName": "Lakshmi Devi",
+      "severityLevel": 4,
+      "arrivalTime": "2026-04-22T08:04:00.000Z",
+      "requiredSpecialty": "Cardiology",
+      "requiredEquipment": ["Cardiac Monitor"],
+      "status": "Queued"
+    },
+    {
+      "caseId": "CASE-003",
+      "patientId": "PAT-003",
+      "patientName": "Arjun Paul",
+      "severityLevel": 2,
+      "arrivalTime": "2026-04-22T08:12:00.000Z",
+      "requiredSpecialty": "General Medicine",
+      "requiredEquipment": ["Oxygen"],
+      "status": "Queued"
+    },
+    {
+      "caseId": "CASE-004",
+      "patientId": "PAT-004",
+      "patientName": "Nisha Varma",
+      "severityLevel": 3,
+      "arrivalTime": "2026-04-22T08:16:00.000Z",
+      "requiredSpecialty": "Emergency Medicine",
+      "requiredEquipment": ["Isolation"],
+      "status": "Queued"
+    }
+  ],
+  "beds": [
+    { "bedId": "BED-ER-01", "wardType": "ER", "equipmentTags": ["Cardiac Monitor"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-ER-02", "wardType": "ER", "equipmentTags": ["Cardiac Monitor", "Oxygen"], "occupied": true, "expectedReleaseTime": "2026-04-22T11:30:00.000Z", "patientId": "PAT-090" },
+    { "bedId": "BED-ER-03", "wardType": "ER", "equipmentTags": ["Isolation"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-ER-04", "wardType": "ER", "equipmentTags": ["Oxygen", "Mobility Support"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-ICU-01", "wardType": "ICU", "equipmentTags": ["Ventilator", "Cardiac Monitor"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-ICU-02", "wardType": "ICU", "equipmentTags": ["Ventilator", "Dialysis"], "occupied": true, "expectedReleaseTime": "2026-04-22T10:45:00.000Z", "patientId": "PAT-091" },
+    { "bedId": "BED-ICU-03", "wardType": "ICU", "equipmentTags": ["Ventilator", "Isolation"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-ICU-04", "wardType": "ICU", "equipmentTags": ["Ventilator", "Cardiac Monitor", "Dialysis"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-GEN-01", "wardType": "General Ward", "equipmentTags": ["Oxygen"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-GEN-02", "wardType": "General Ward", "equipmentTags": ["Mobility Support"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-GEN-03", "wardType": "General Ward", "equipmentTags": ["Oxygen"], "occupied": true, "expectedReleaseTime": "2026-04-22T09:40:00.000Z", "patientId": "PAT-092" },
+    { "bedId": "BED-GEN-04", "wardType": "General Ward", "equipmentTags": ["Isolation"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-CARD-01", "wardType": "ER", "equipmentTags": ["Cardiac Monitor", "Oxygen"], "occupied": false, "expectedReleaseTime": null, "patientId": null },
+    { "bedId": "BED-CARD-02", "wardType": "ICU", "equipmentTags": ["Cardiac Monitor", "Ventilator"], "occupied": false, "expectedReleaseTime": null, "patientId": null }
+  ],
+  "doctors": [
+    { "doctorId": "DOC-01", "name": "Dr. Asha Raman", "specialty": "Emergency Medicine", "availableSlots": ["08:00-12:00", "12:00-16:00"], "maxHours": 8, "priority": 5 },
+    { "doctorId": "DOC-02", "name": "Dr. Vivek Iyer", "specialty": "Emergency Medicine", "availableSlots": ["12:00-16:00", "16:00-20:00"], "maxHours": 8, "priority": 4 },
+    { "doctorId": "DOC-03", "name": "Dr. Meera Nair", "specialty": "Cardiology", "availableSlots": ["08:00-12:00", "12:00-16:00"], "maxHours": 8, "priority": 5 },
+    { "doctorId": "DOC-04", "name": "Dr. Daniel Joseph", "specialty": "Critical Care", "availableSlots": ["08:00-12:00", "16:00-20:00"], "maxHours": 8, "priority": 5 },
+    { "doctorId": "DOC-05", "name": "Dr. Kavya Sen", "specialty": "General Medicine", "availableSlots": ["08:00-12:00", "12:00-16:00", "16:00-20:00"], "maxHours": 12, "priority": 3 },
+    { "doctorId": "DOC-06", "name": "Dr. Farhan Ali", "specialty": "Critical Care", "availableSlots": ["12:00-16:00", "16:00-20:00"], "maxHours": 8, "priority": 4 },
+    { "doctorId": "DOC-07", "name": "Dr. Priya Balan", "specialty": "Cardiology", "availableSlots": ["16:00-20:00"], "maxHours": 4, "priority": 3 },
+    { "doctorId": "DOC-08", "name": "Dr. S. Venkatesh", "specialty": "General Medicine", "availableSlots": ["08:00-12:00", "12:00-16:00"], "maxHours": 8, "priority": 4 }
+  ],
+  "defaultShiftDemands": [
+    { "shiftId": "SHIFT-ER-AM", "specialty": "Emergency Medicine", "slot": "08:00-12:00", "doctorsNeeded": 2, "priority": 5 },
+    { "shiftId": "SHIFT-ER-PM", "specialty": "Emergency Medicine", "slot": "12:00-16:00", "doctorsNeeded": 2, "priority": 5 },
+    { "shiftId": "SHIFT-ICU-AM", "specialty": "Critical Care", "slot": "08:00-12:00", "doctorsNeeded": 1, "priority": 5 },
+    { "shiftId": "SHIFT-ICU-PM", "specialty": "Critical Care", "slot": "16:00-20:00", "doctorsNeeded": 1, "priority": 5 },
+    { "shiftId": "SHIFT-CARD-AM", "specialty": "Cardiology", "slot": "08:00-12:00", "doctorsNeeded": 1, "priority": 4 },
+    { "shiftId": "SHIFT-GEN-PM", "specialty": "General Medicine", "slot": "12:00-16:00", "doctorsNeeded": 1, "priority": 3 }
+  ],
+  "icuInventory": {
+    "ventilators": 6,
+    "monitors": 10,
+    "staffTeams": 9
+  },
+  "ambulances": [
+    { "ambulanceId": "AMB-01", "driver": "Mohan", "currentNode": "North Gate", "status": "Available", "equipmentLevel": "Advanced Life Support" },
+    { "ambulanceId": "AMB-02", "driver": "Priya", "currentNode": "City Center", "status": "Available", "equipmentLevel": "Basic Life Support" },
+    { "ambulanceId": "AMB-03", "driver": "Rahul", "currentNode": "East Junction", "status": "Available", "equipmentLevel": "Advanced Life Support" },
+    { "ambulanceId": "AMB-04", "driver": "Suhas", "currentNode": "Riverside", "status": "Maintenance", "equipmentLevel": "Neonatal Support" }
+  ],
+  "routeGraph": {
+    "North Gate": { "City Center": 6, "East Junction": 8, "Riverside": 5 },
+    "City Center": { "North Gate": 6, "East Junction": 3, "West Market": 4, "General Hospital": 7 },
+    "East Junction": { "North Gate": 8, "City Center": 3, "Tech Park": 4, "Trauma Center": 6 },
+    "Riverside": { "North Gate": 5, "General Hospital": 5, "West Market": 7 },
+    "West Market": { "City Center": 4, "Riverside": 7, "General Hospital": 3, "Trauma Center": 8 },
+    "Tech Park": { "East Junction": 4, "Trauma Center": 4 },
+    "General Hospital": { "City Center": 7, "Riverside": 5, "West Market": 3, "Trauma Center": 5 },
+    "Trauma Center": { "East Junction": 6, "West Market": 8, "Tech Park": 4, "General Hospital": 5 }
+  },
+  "historicalMetrics": [
+    { "timestamp": "2026-04-22T02:40:00.000Z", "queueLength": 7, "freeBeds": 6, "availableAmbulances": 2, "occupiedBeds": 8, "eventLabel": "night-shift" },
+    { "timestamp": "2026-04-22T02:55:00.000Z", "queueLength": 6, "freeBeds": 6, "availableAmbulances": 2, "occupiedBeds": 8, "eventLabel": "stabilized" },
+    { "timestamp": "2026-04-22T03:05:00.000Z", "queueLength": 5, "freeBeds": 7, "availableAmbulances": 3, "occupiedBeds": 7, "eventLabel": "bed-release" },
+    { "timestamp": "2026-04-22T03:15:00.000Z", "queueLength": 4, "freeBeds": 8, "availableAmbulances": 3, "occupiedBeds": 6, "eventLabel": "routing-clear" }
+  ]
+}

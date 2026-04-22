@@ -1,0 +1,15 @@
+{
+  "name": "smart-hospital-resource-emergency-management",
+  "version": "1.0.0",
+  "description": "Campus-demo MVP for Smart Hospital Resource & Emergency Management System",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "seed:mongodb": "node scripts/seed-mongodb.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.2.0"
+  }
+}
